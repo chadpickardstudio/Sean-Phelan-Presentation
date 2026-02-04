@@ -1,0 +1,1340 @@
+/* ============================================
+   Sean Phelan - Digital Growth Presentation
+   Refined Minimalist Editorial Design
+   ============================================ */
+
+/* Font Faces */
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/EB_Garamond.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/EB_Garamond-Italic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* CSS Custom Properties */
+:root {
+    --color-bg: #E2D9CA;
+    --color-black: #000000;
+    --font-primary: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    --transition: 500ms ease;
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(0, 0, 0, 0.8);
+    background-color: var(--color-bg);
+    overflow: hidden;
+}
+
+/* Presentation Container */
+.presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* ============================================
+   SLIDE BASE
+   ============================================ */
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 120px;
+    background: var(--color-bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slide__content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.slide__content--centered {
+    text-align: center;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+.eyebrow {
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 16px;
+}
+
+.headline {
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: rgba(0, 0, 0, 1);
+    margin-bottom: 48px;
+    letter-spacing: -0.01em;
+}
+
+.headline--large {
+    font-size: 52px;
+}
+
+.headline--centered {
+    text-align: center;
+}
+
+.body-text {
+    max-width: 520px;
+}
+
+.body-text p {
+    margin-bottom: 20px;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.footnote {
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-top: 48px;
+}
+
+.footnote--centered {
+    text-align: center;
+}
+
+/* ============================================
+   SLIDE 1: COVER (Elegant Design)
+   ============================================ */
+
+.cover-elegant {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70vh;
+    padding: 40px 0;
+}
+
+.cover-elegant__top {
+    text-align: center;
+}
+
+.cover-elegant__label {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.45);
+    letter-spacing: 0.15em;
+    text-transform: lowercase;
+}
+
+.cover-elegant__center {
+    text-align: center;
+}
+
+.cover-elegant__frame {
+    position: relative;
+    padding: 48px 80px;
+    margin-bottom: 40px;
+}
+
+.cover-elegant__frame-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.2), transparent);
+}
+
+.cover-elegant__frame-line--top {
+    top: 0;
+}
+
+.cover-elegant__frame-line--bottom {
+    bottom: 0;
+}
+
+.cover-elegant__name {
+    font-size: 72px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-black);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.cover-elegant__subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.cover-elegant__dash {
+    width: 40px;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.cover-elegant__title {
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.05em;
+}
+
+.cover-elegant__phases {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.cover-elegant__bottom {
+    text-align: center;
+}
+
+.cover-elegant__date {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   SLIDE 2: EDITORIAL LAYOUT
+   ============================================ */
+
+.editorial-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.editorial-layout__visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.illustration {
+    width: 280px;
+    height: 280px;
+    color: var(--color-black);
+}
+
+/* ============================================
+   SLIDE 3: VISION GRID
+   ============================================ */
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 60px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.vision-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.vision-item__icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.vision-item__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.vision-item p {
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.75);
+    line-height: 1.5;
+}
+
+/* ============================================
+   SLIDE 4: SPLIT SCREEN
+   ============================================ */
+
+.split-screen {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+.split-screen__left,
+.split-screen__right {
+    flex: 0 0 320px;
+}
+
+.split-screen__center {
+    flex: 0 0 60px;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.arrow-illustration {
+    width: 40px;
+    height: 160px;
+    color: var(--color-black);
+}
+
+.split-label {
+    font-size: 28px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 32px;
+}
+
+.minimal-list {
+    list-style: none;
+}
+
+.minimal-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.minimal-list li:last-child {
+    border-bottom: none;
+}
+
+/* ============================================
+   SLIDE 5 & 7: PHASE CONTENT
+   ============================================ */
+
+.phase-header {
+    margin-bottom: 48px;
+}
+
+.phase-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+}
+
+.phase-item {
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.phase-item__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    color: rgba(0, 0, 0, 0.35);
+}
+
+.phase-item__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.phase-item h4 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.phase-item p {
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.6;
+}
+
+/* ============================================
+   SLIDE 6: DELIVERABLES
+   ============================================ */
+
+.deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 48px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.deliverable {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+}
+
+.deliverable__check {
+    color: rgba(0, 0, 0, 0.4);
+    font-size: 14px;
+}
+
+.deliverable span:last-child {
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================
+   SLIDE 7: GROWTH GRID
+   ============================================ */
+
+.growth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 60px;
+}
+
+.growth-item {
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.growth-item h4 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.growth-item p {
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.5;
+}
+
+/* ============================================
+   SLIDE 8: CONTENT STRATEGY
+   ============================================ */
+
+.content-strategy {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+}
+
+.content-column {
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.content-column__icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 20px;
+    color: rgba(0, 0, 0, 0.35);
+}
+
+.content-column__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.content-column h4 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.content-column__subtitle {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 16px;
+}
+
+.content-column ul {
+    list-style: none;
+}
+
+.content-column li {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    padding: 6px 0;
+}
+
+/* ============================================
+   SLIDE 9: TIMELINE VISUAL
+   ============================================ */
+
+.timeline-visual {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.timeline-phase {
+    flex: 1;
+    max-width: 260px;
+    text-align: center;
+}
+
+.timeline-phase__marker {
+    font-size: 36px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.2);
+    margin-bottom: 16px;
+}
+
+.timeline-phase h4 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.timeline-phase__period {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 16px;
+}
+
+.timeline-phase p:last-child {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.5;
+}
+
+/* ============================================
+   SLIDE 10: PHOTOGRAPHY LAYOUT
+   ============================================ */
+
+.photography-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.photo-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.4);
+    margin-bottom: 16px;
+}
+
+.photo-headline {
+    font-size: 42px;
+    font-weight: 400;
+    color: var(--color-black);
+    margin-bottom: 32px;
+    line-height: 1.1;
+}
+
+.photo-cost {
+    margin-bottom: 24px;
+}
+
+.photo-cost__label {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 8px;
+}
+
+.photo-cost__value {
+    font-size: 28px;
+    color: rgba(0, 0, 0, 0.85);
+    margin: 0;
+}
+
+.photo-cost__value span {
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.photo-cost__sub {
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.45);
+    margin: 6px 0 0 0;
+}
+
+.photo-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.15);
+    margin: 24px 0;
+}
+
+.photo-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px 0;
+    counter-reset: step-counter;
+}
+
+.photo-steps li {
+    counter-increment: step-counter;
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.7);
+    padding: 10px 0;
+    padding-left: 32px;
+    position: relative;
+}
+
+.photo-steps li::before {
+    content: counter(step-counter) ".";
+    position: absolute;
+    left: 0;
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.35);
+}
+
+.photo-note {
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+.photography-layout__images {
+    display: flex;
+    justify-content: center;
+}
+
+.before-after-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.ba-item {
+    text-align: center;
+}
+
+.ba-item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.03);
+    max-height: 320px;
+}
+
+.ba-item span {
+    display: block;
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-top: 12px;
+}
+
+/* ============================================
+   SLIDE 11: PRODUCT GALLERY
+   ============================================ */
+
+.product-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.product-gallery__item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.product-gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-gallery__item:hover img {
+    transform: scale(1.02);
+}
+
+/* ============================================
+   SLIDE 12: PRESTIGE
+   ============================================ */
+
+.prestige-names {
+    margin: 48px 0;
+}
+
+.prestige-name {
+    font-size: 32px;
+    color: rgba(0, 0, 0, 0.85);
+    margin-bottom: 12px;
+}
+
+.prestige-name--subtle {
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-top: 24px;
+}
+
+.prestige-statement {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.prestige-statement p {
+    font-size: 18px;
+    color: rgba(0, 0, 0, 0.7);
+    margin-bottom: 12px;
+}
+
+.prestige-emphasis {
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.9) !important;
+}
+
+/* ============================================
+   SLIDE 13: METRICS
+   ============================================ */
+
+.metrics-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+}
+
+.metric-block {
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.metric-block__period {
+    font-size: 28px;
+    color: rgba(0, 0, 0, 0.9);
+    margin-bottom: 4px;
+}
+
+.metric-block__phase {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.metric-block ul {
+    list-style: none;
+}
+
+.metric-block li {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    padding: 6px 0;
+}
+
+/* ============================================
+   SLIDE 14: CASE STUDY
+   ============================================ */
+
+.case-study-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.case-study-label {
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 24px;
+}
+
+.brand-example {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.brand-example strong {
+    display: block;
+    font-weight: 400;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.85);
+    margin-bottom: 4px;
+}
+
+.brand-example span {
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.common-trait {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.trait-check {
+    color: rgba(0, 0, 0, 0.4);
+    font-size: 14px;
+    width: 20px;
+}
+
+.common-trait span:nth-child(2) {
+    flex: 1;
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.trait-note {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   SLIDE 13: ROLES (New Design)
+   ============================================ */
+
+.roles-new {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 48px;
+}
+
+.roles-new__you,
+.roles-new__us {
+    flex: 0 0 340px;
+}
+
+.roles-new__label {
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.roles-new__items {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.role-item {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.role-item__num {
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.3);
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.role-item span:last-child {
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.roles-new__divider {
+    width: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 40px 0;
+}
+
+/* ============================================
+   SLIDE 16: JOURNEY TIMELINE
+   ============================================ */
+
+.journey-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+}
+
+.journey-phase {
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.journey-phase__header {
+    margin-bottom: 16px;
+}
+
+.journey-phase__period {
+    display: block;
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 4px;
+}
+
+.journey-phase__title {
+    font-size: 20px;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.journey-phase p {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.5;
+}
+
+/* ============================================
+   SLIDE 17: INVESTMENT
+   ============================================ */
+
+.investment-layout {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 24px;
+}
+
+.investment-block {
+    flex: 0 0 280px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.investment-block h4 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.investment-price {
+    font-size: 24px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.4);
+    margin-bottom: 20px;
+}
+
+.investment-block ul {
+    list-style: none;
+}
+
+.investment-block li {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    padding: 6px 0;
+}
+
+.investment-note {
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+    margin-top: 48px;
+}
+
+/* ============================================
+   SLIDE 18: WHY NOW
+   ============================================ */
+
+.why-now-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 32px;
+}
+
+.why-now-item {
+    text-align: center;
+}
+
+.why-now-item__icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.why-now-item__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.why-now-item h4 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.why-now-item p {
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.5;
+}
+
+/* ============================================
+   SLIDE 19: NEXT STEPS
+   ============================================ */
+
+.next-steps-layout {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 32px;
+    text-align: left;
+}
+
+.next-steps-timeline {
+    flex: 0 0 320px;
+}
+
+.step-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.step-item__num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+}
+
+.step-item strong {
+    display: block;
+    font-weight: 400;
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.85);
+    margin-bottom: 4px;
+}
+
+.step-item p {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.first-actions {
+    flex: 0 0 260px;
+    padding-top: 16px;
+}
+
+.first-actions__label {
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.first-actions ul {
+    list-style: none;
+}
+
+.first-actions li {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ============================================
+   SLIDE 20: FINAL
+   ============================================ */
+
+.final-slide {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.final-headline {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-black);
+    margin-bottom: 48px;
+}
+
+.final-text {
+    margin-bottom: 40px;
+}
+
+.final-text p {
+    font-size: 18px;
+    color: rgba(0, 0, 0, 0.7);
+    margin-bottom: 12px;
+}
+
+.final-cta {
+    padding: 32px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 48px;
+}
+
+.final-cta p {
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.8);
+    line-height: 1.5;
+}
+
+.final-contact {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.final-contact__email {
+    margin-top: 4px;
+}
+
+/* ============================================
+   PROGRESS BAR & COUNTER
+   ============================================ */
+
+.progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.06);
+    z-index: 100;
+}
+
+.progress__bar {
+    height: 100%;
+    width: 0;
+    background: rgba(0, 0, 0, 0.25);
+    transition: width var(--transition);
+}
+
+.counter {
+    position: fixed;
+    bottom: 24px;
+    right: 32px;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.35);
+    z-index: 100;
+}
+
+.counter__separator {
+    margin: 0 4px;
+}
+
+.controls-hint {
+    position: fixed;
+    bottom: 24px;
+    left: 32px;
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    transition: opacity 0.3s ease;
+}
+
+.controls-hint.hidden {
+    opacity: 0;
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+
+.logo {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.logo--top {
+    top: 32px;
+}
+
+.logo--bottom {
+    bottom: 32px;
+}
+
+.logo img {
+    height: 48px;
+    width: auto;
+    opacity: 0.85;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+.slide.active .eyebrow,
+.slide.active .headline,
+.slide.active .body-text,
+.slide.active .vision-item,
+.slide.active .phase-item,
+.slide.active .deliverable,
+.slide.active .growth-item,
+.slide.active .content-column,
+.slide.active .timeline-phase,
+.slide.active .metric-block,
+.slide.active .journey-phase,
+.slide.active .why-now-item,
+.slide.active .step-item,
+.slide.active .product-gallery__item {
+    animation: fadeIn 0.6s ease forwards;
+    opacity: 0;
+}
+
+.slide.active .eyebrow { animation-delay: 0.1s; }
+.slide.active .headline { animation-delay: 0.2s; }
+.slide.active .body-text { animation-delay: 0.3s; }
+
+.slide.active .vision-item:nth-child(1),
+.slide.active .phase-item:nth-child(1),
+.slide.active .deliverable:nth-child(1),
+.slide.active .growth-item:nth-child(1),
+.slide.active .content-column:nth-child(1),
+.slide.active .timeline-phase:nth-child(1),
+.slide.active .metric-block:nth-child(1),
+.slide.active .journey-phase:nth-child(1),
+.slide.active .why-now-item:nth-child(1),
+.slide.active .step-item:nth-child(1),
+.slide.active .product-gallery__item:nth-child(1) { animation-delay: 0.3s; }
+
+.slide.active .vision-item:nth-child(2),
+.slide.active .phase-item:nth-child(2),
+.slide.active .deliverable:nth-child(2),
+.slide.active .growth-item:nth-child(2),
+.slide.active .content-column:nth-child(2),
+.slide.active .timeline-phase:nth-child(2),
+.slide.active .metric-block:nth-child(2),
+.slide.active .journey-phase:nth-child(2),
+.slide.active .why-now-item:nth-child(2),
+.slide.active .step-item:nth-child(2),
+.slide.active .product-gallery__item:nth-child(2) { animation-delay: 0.4s; }
+
+.slide.active .vision-item:nth-child(3),
+.slide.active .phase-item:nth-child(3),
+.slide.active .deliverable:nth-child(3),
+.slide.active .growth-item:nth-child(3),
+.slide.active .content-column:nth-child(3),
+.slide.active .timeline-phase:nth-child(3),
+.slide.active .metric-block:nth-child(3),
+.slide.active .journey-phase:nth-child(3),
+.slide.active .why-now-item:nth-child(3),
+.slide.active .step-item:nth-child(3),
+.slide.active .product-gallery__item:nth-child(3) { animation-delay: 0.5s; }
+
+.slide.active .vision-item:nth-child(4),
+.slide.active .deliverable:nth-child(4),
+.slide.active .growth-item:nth-child(4),
+.slide.active .journey-phase:nth-child(4),
+.slide.active .step-item:nth-child(4),
+.slide.active .product-gallery__item:nth-child(4) { animation-delay: 0.6s; }
+
+.slide.active .deliverable:nth-child(5),
+.slide.active .product-gallery__item:nth-child(5) { animation-delay: 0.7s; }
+
+.slide.active .deliverable:nth-child(6),
+.slide.active .product-gallery__item:nth-child(6) { animation-delay: 0.8s; }
+
+.slide.active .deliverable:nth-child(7) { animation-delay: 0.9s; }
+.slide.active .deliverable:nth-child(8) { animation-delay: 1.0s; }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   PRINT / PDF
+   ============================================ */
+
+@media print {
+    .slide {
+        position: relative;
+        page-break-after: always;
+        opacity: 1;
+        visibility: visible;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .progress, .counter, .controls-hint {
+        display: none;
+    }
+
+    .slide.active * {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}
